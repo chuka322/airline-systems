@@ -1,0 +1,14 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center; max-width: 500px; margin: 0 auto;">
+    <h1 style="color: #e74c3c;">✗ Error</h1>
+    
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    
+    <a href="{% url 'index' %}" class="btn btn-primary">Try Again</a>
+    <a href="{% url 'index' %}" class="btn">Return to Homepage</a>
+</div>
+{% endblock %}

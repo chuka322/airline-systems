@@ -1,0 +1,26 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Confirm Booking</h1>
+    
+    <p><strong>{{ flight.origin.city }} ({{ flight.origin.code }}) → {{ flight.destination.city }} ({{ flight.destination.code }})</strong></p>
+    <p>Duration: {{ flight.duration }} minutes</p>
+    <p>Available Seats: {{ remaining_seats }}</p>
+    
+    <hr>
+    
+    <p><strong>Booking as:</strong> {{ request.user.passenger.name }}</p>
+    <p><strong>Email:</strong> {{ request.user.passenger.email }}</p>
+    
+    {% if remaining_seats > 0 %}
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+        <a href="{% url 'flight_detail' flight.id %}" class="btn">Cancel</a>
+    </form>
+    {% else %}
+    <p style="color: red;">No seats available on this flight!</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ flight.origin.city }} ({{ flight.origin.code }}) to {{ flight.destination.city }} ({{ flight.destination.code }})</h1>
+    <p>Duration: {{ flight.duration }} minutes</p>
+    <p>Capacity: {{ flight.capacity }} seats</p>
+    <p>Available Seats: {{ remaining_seats }}</p>
+    
+    {% if remaining_seats > 0 %}
+        {% if user.is_authenticated %}
+            <a href="{% url 'book_flight' flight.id %}" class="btn btn-success">Book this flight</a>
+        {% else %}
+            <p style="color: #e74c3c; margin: 10px 0;">
+                Please <a href="{% url 'login' %}?next={{ request.path }}" style="color: #3498db;">login</a> to book this flight.
+            </p>
+        {% endif %}
+    {% else %}
+        <p style="color: #e74c3c;">This flight is fully booked!</p>
+    {% endif %}
+    
+    <a href="{% url 'index' %}" class="btn">Back to All Flights</a>
+</div>
+
+<h2>Booked Passengers</h2>
+<div class="card">
+    {% if booked_passengers %}
+    <ul style="list-style: none; padding: 0;">
+        {% for passenger in booked_passengers %}
+        <li style="padding: 8px 0; border-bottom: 1px solid #eee;">
+            {{ passenger.name }} - {{ passenger.email }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No passengers booked yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

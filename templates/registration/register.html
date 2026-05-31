@@ -1,0 +1,35 @@
+{% extends 'flights/base.html' %} 
+{% block content %} 
+<div class="card" style="max-width: 500px; margin: 0 auto;"> 
+    <h1>Create an Account</h1> 
+    <form method="POST"> 
+        {% csrf_token %} 
+        <div class="form-group"> 
+            <label for="id_username">Username:</label> 
+            <input type="text" name="username" id="id_username" required> 
+        </div> 
+        <div class="form-group"> 
+            <label for="id_password1">Password:</label> 
+            <input type="password" name="password1" id="id_password1" required> 
+        </div> 
+        <div class="form-group"> 
+            <label for="id_password2">Confirm Password:</label> 
+            <input type="password" name="password2" id="id_password2" required> 
+        </div> 
+        <button type="submit" class="btn btn-success">Register</button> 
+        <a href="{% url 'login' %}" class="btn btn-primary">Already have an account? Login</a> 
+    </form> 
+    {% if form.errors %} 
+    <div class="alert alert-error" style="margin-top: 20px;"> 
+        <strong>Please correct the errors:</strong> 
+        <ul> 
+            {% for field in form %} 
+                {% for error in field.errors %} 
+                    <li>{{ field.label }}: {{ error }}</li> 
+                {% endfor %} 
+            {% endfor %} 
+        </ul> 
+    </div> 
+    {% endif %} 
+</div> 
+{% endblock %} 

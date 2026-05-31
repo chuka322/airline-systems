@@ -1,0 +1,28 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Book Flight</h1>
+    <p><strong>{{ flight.origin.city }} ({{ flight.origin.code }}) → {{ flight.destination.city }} ({{ flight.destination.code }})</strong></p>
+    <p>Duration: {{ flight.duration }} min | Available seats: {{ remaining_seats }}</p>
+    
+    {% if remaining_seats > 0 %}
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <button type="submit" class="btn btn-success">Book</button>
+        <a href="{% url 'flight_detail' flight.id %}" class="btn">Cancel</a>
+    </form>
+    {% else %}
+    <p style="color: red;">No seats available on this flight.</p>
+    <a href="{% url 'index' %}" class="btn">Back to Flights</a>
+    {% endif %}
+</div>
+{% endblock %}

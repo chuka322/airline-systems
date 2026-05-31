@@ -1,0 +1,28 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <h1 style="color: #27ae60;">✓ Booking Confirmed!</h1>
+    
+    <p style="font-size: 1.2rem; margin: 1rem 0;">
+        Your booking code is:
+    </p>
+    <div class="booking-code" style="font-size: 2rem; margin: 1rem 0;">
+        {{ booking.booking_code|upper }}
+    </div>
+    <p style="color: #666;">Please save this code to manage your booking.</p>
+    
+    <a href="{% url 'index' %}" class="btn btn-primary">Return to Homepage</a>
+</div>
+
+<div class="card">
+    <h2>Booking Details</h2>
+    <p><strong>Passenger:</strong> {{ passenger.name }}</p>
+    <p><strong>Email:</strong> {{ passenger.email }}</p>
+    <p><strong>Flight:</strong> {{ flight.origin.city }} ({{ flight.origin.code }}) → {{ flight.destination.city }} ({{ flight.destination.code }})</p>
+    <p><strong>Duration:</strong> {{ flight.duration }} min</p>
+    <p><strong>Booking Code:</strong> {{ booking.booking_code|upper }}</p>
+    
+    <a href="{% url 'index' %}" class="btn">Return to Homepage</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% if show_promo %}
+<div id="promo-banner" style="display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000; text-align: center; max-width: 400px;">
+    <h2 style="color: #27ae60;">🎉 Welcome {{ user.username }}! 🎉</h2>
+    <p style="font-size: 18px; margin: 20px 0;">Use this promo code for 10% off your first booking:</p>
+    <div style="font-size: 32px; font-weight: bold; background: #f0f0f0; padding: 15px; border-radius: 8px; letter-spacing: 2px;">{{ promo_code }}</div>
+    <button onclick="closePromo()" style="margin-top: 20px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">Got it!</button>
+</div>
+
+<script>
+    function closePromo() {
+        document.getElementById('promo-banner').style.display = 'none';
+    }
+</script>
+{% endif %}

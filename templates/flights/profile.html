@@ -1,0 +1,53 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h1>My Profile</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" value="{{ request.user.username }}" disabled style="background: #f0f0f0;">
+        </div>
+        
+        <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" value="{{ passenger.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="{{ passenger.email }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" name="phone" value="{{ passenger.phone }}">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'my_bookings' %}" class="btn">View My Bookings</a>
+        <a href="{% url 'index' %}" class="btn">Back to Home</a>
+    </form>
+</div>
+
+<h2>My Recent Bookings</h2>
+<div class="card">
+    {% if bookings %}
+    <ul style="list-style: none; padding: 0;">
+        {% for booking in bookings|slice:":5" %}
+        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+            <strong>{{ booking.flight.origin.city }} → {{ booking.flight.destination.city }}</strong><br>
+            Booking Code: {{ booking.booking_code|upper }}<br>
+            Booked on: {{ booking.booking_date|date:"Y-m-d H:i" }}
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'my_bookings' %}" class="btn">View All Bookings</a>
+    {% else %}
+    <p>You haven't made any bookings yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

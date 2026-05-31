@@ -1,0 +1,35 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<h1>{{ airport.city }} ({{ airport.code }})</h1>
+
+<h2>Departures</h2>
+<div class="flight-list">
+    {% for flight in departures %}
+    <div class="flight-item">
+        <div class="flight-info">
+            To {{ flight.destination.city }} ({{ flight.destination.code }}) - {{ flight.duration }} min
+        </div>
+        <a href="{% url 'flight_detail' flight.id %}" class="btn btn-primary">View</a>
+    </div>
+    {% empty %}
+    <p>No departing flights.</p>
+    {% endfor %}
+</div>
+
+<h2>Arrivals</h2>
+<div class="flight-list">
+    {% for flight in arrivals %}
+    <div class="flight-item">
+        <div class="flight-info">
+            From {{ flight.origin.city }} ({{ flight.origin.code }}) - {{ flight.duration }} min
+        </div>
+        <a href="{% url 'flight_detail' flight.id %}" class="btn btn-primary">View</a>
+    </div>
+    {% empty %}
+    <p>No arriving flights.</p>
+    {% endfor %}
+</div>
+
+<a href="{% url 'index' %}" class="btn">Return to Homepage</a>
+{% endblock %}

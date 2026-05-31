@@ -1,0 +1,24 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h1>Manage Your Booking</h1>
+    
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="booking_code">Enter your booking code:</label>
+            <input type="text" id="booking_code" name="booking_code" 
+                   placeholder="e.g., 2996C6" required>
+        </div>
+        <button type="submit" class="btn btn-primary">View Booking</button>
+        <a href="{% url 'index' %}" class="btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<h1>My Bookings</h1>
+
+<div class="card">
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr>
+                <th>Booking Code</th>
+                <th>Flight</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_code|upper }}</td>
+                <td>{{ booking.flight.origin.city }} → {{ booking.flight.destination.city }}</td>
+                <td>{{ booking.booking_date|date:"Y-m-d H:i" }}</td>
+                <td><a href="{% url 'booking_confirmation' booking.booking_code %}" class="btn btn-primary">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>You haven't made any bookings yet.</p>
+    {% endif %}
+    
+    <a href="{% url 'profile' %}" class="btn">Back to Profile</a>
+    <a href="{% url 'index' %}" class="btn">Back to Home</a>
+</div>
+{% endblock %}

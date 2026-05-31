@@ -1,0 +1,35 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<h1>Welcome to the Airline Reservation System</h1>
+
+<h2>Available Flights</h2>
+<div class="flight-list">
+    {% for flight in flights %}
+    <div class="flight-item flight-card">
+        <div class="flight-info">
+            <div class="flight-route">
+                {{ flight.origin.city }} ({{ flight.origin.code }}) → 
+                {{ flight.destination.city }} ({{ flight.destination.code }})
+            </div>
+            <div class="flight-duration">
+                Duration: {{ flight.duration }} min | 
+                Available Seats: {{ flight.remaining_seats }}/{{ flight.capacity }}
+            </div>
+        </div>
+        <a href="{% url 'flight_detail' flight.id %}" class="btn btn-primary">View Details</a>
+    </div>
+    {% empty %}
+    <p>No flights available.</p>
+    {% endfor %}
+</div>
+
+<h2>Airports</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+    {% for airport in airports %}
+    <a href="{% url 'airport_detail' airport.id %}" class="btn btn-primary" style="background-color: #95a5a6;">
+        {{ airport.city }} ({{ airport.code }})
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'flights/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h1 style="color: #e74c3c;">Delete User</h1>
+    <p>Are you sure you want to delete user: <strong>{{ delete_user.username }}</strong>?</p>
+    <p style="color: red; margin: 20px 0;">⚠️ This action cannot be undone! ⚠️</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn">Cancel</a>
+    </form>
+</div>
+{% endblock %}
